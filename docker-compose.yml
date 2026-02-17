@@ -1,0 +1,19 @@
+#E:\POSTGRESSQL\possystem_app\docker-compose.yml
+
+version: '3.8'
+
+services:
+  nextjs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner  # เลือก build เฉพาะ runner stage
+    container_name: nextjs-production
+    ports:
+      - "3000:3000"  # map port 3000 host -> 3000 container
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://api.example.com
+    volumes:
+      - ./public:/app/public  # สำหรับ development (optional)
+    restart: unless-stopped
